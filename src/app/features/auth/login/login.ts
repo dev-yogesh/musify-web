@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthService } from '../../core/services/auth-service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService } from '../../core/services/notification-service';
+import { AuthService } from '../../../core/services/auth-service';
+import { NotificationService } from '../../../core/services/notification-service';
 
 type AuthView = 'login' | 'forgotPassword' | 'signUp';
 
