@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { Login } from './features/auth/login/login';
 import { Home } from './features/home/home';
+import { Layout } from './shared/layout/layout';
+import { authGuard } from './core/guards/auth-guard';
 
 const routes: Routes = [
   {
@@ -14,8 +16,15 @@ const routes: Routes = [
     component: Login
   },
   {
-    path: "home",
-    component: Home
+    path: "",
+    component: Layout,
+    canActivate: [authGuard],
+    children: [
+      {
+          path: "home",
+          component: Home
+      },
+    ]
   },
   {
     path: "**",

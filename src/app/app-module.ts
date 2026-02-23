@@ -25,14 +25,19 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox'; 
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { Login } from './features/auth/login/login';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { Home } from './features/home/home';
+import { AuthImagePipe } from './core/pipes/auth-image-pipe';
+import { authInterceptor } from './core/interceptors/auth-interceptor';
+import { Layout } from './shared/layout/layout';
 
 @NgModule({
   declarations: [
     App,
     Login,
-    Home
+    Home,
+    AuthImagePipe,
+    Layout
   ],
   imports: [
     BrowserModule,
@@ -63,7 +68,7 @@ import { Home } from './features/home/home';
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient()
+    provideHttpClient(withInterceptors([authInterceptor]))
   ],
   bootstrap: [App]
 })
