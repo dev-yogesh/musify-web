@@ -4,6 +4,8 @@ import { Login } from './features/auth/login/login';
 import { Home } from './features/home/home';
 import { Layout } from './shared/layout/layout';
 import { authGuard } from './core/guards/auth-guard';
+import { UploadSong } from './features/upload-song/upload-song';
+import { adminGuard } from './core/guards/admin-guard';
 
 const routes: Routes = [
   {
@@ -23,6 +25,11 @@ const routes: Routes = [
       {
           path: "home",
           component: Home
+      },
+      {
+          path: "upload-song",
+          component: UploadSong,
+          canActivate: [adminGuard]
       },
     ]
   },

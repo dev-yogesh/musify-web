@@ -30,6 +30,7 @@ import { Home } from './features/home/home';
 import { AuthImagePipe } from './core/pipes/auth-image-pipe';
 import { authInterceptor } from './core/interceptors/auth-interceptor';
 import { Layout } from './shared/layout/layout';
+import { UploadSong } from './features/upload-song/upload-song';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,8 @@ import { Layout } from './shared/layout/layout';
     Login,
     Home,
     AuthImagePipe,
-    Layout
+    Layout,
+    UploadSong
   ],
   imports: [
     BrowserModule,
