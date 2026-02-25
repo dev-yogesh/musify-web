@@ -31,6 +31,9 @@ import { AuthImagePipe } from './core/pipes/auth-image-pipe';
 import { authInterceptor } from './core/interceptors/auth-interceptor';
 import { Layout } from './shared/layout/layout';
 import { UploadSong } from './features/upload-song/upload-song';
+import { ConfirmationDialog } from './shared/confirmation-dialog/confirmation-dialog';
+import { EditSongDialog } from './shared/edit-song-dialog/edit-song-dialog';
+import { MyUploads } from './features/my-uploads/my-uploads';
 
 @NgModule({
   declarations: [
@@ -39,7 +42,10 @@ import { UploadSong } from './features/upload-song/upload-song';
     Home,
     AuthImagePipe,
     Layout,
-    UploadSong
+    UploadSong,
+    ConfirmationDialog,
+    EditSongDialog,
+    MyUploads
   ],
   imports: [
     BrowserModule,
